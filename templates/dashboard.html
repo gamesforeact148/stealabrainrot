@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TikTok LIVE Auction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page">
+    <header class="topbar">
+        <div>
+            <h1>LIVE Auction Control</h1>
+            <p class="muted">Overlay workspace: <code>{{ user.workspace_token }}</code></p>
+        </div>
+        <div class="topbar-actions">
+            <a href="/admin" class="btn ghost">Admin</a>
+            <a href="/logout" class="btn ghost">Logout</a>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="card">
+            <div class="section-header">
+                <h2>Overlay Link</h2>
+                <button class="btn small" data-copy="{{ overlay_url }}">Copy</button>
+            </div>
+            <p class="muted">Share this URL with OBS browser source.</p>
+            <div class="pill">{{ overlay_url }}</div>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>TikTok Connection</h2>
+                <span class="status {{ state.connection_status }}">{{ state.connection_status or 'disconnected' }}</span>
+            </div>
+            <form method="post" action="/dashboard/tiktok" class="form-grid">
+                <label>TikTok username
+                    <input type="text" name="username" value="{{ state.tiktok_username or '' }}" placeholder="liveusername" required>
+                </label>
+                <button type="submit" class="btn">Save Username</button>
+            </form>
+            <div class="btn-group">
+                <form method="post" action="/dashboard/connect">
+                    <button type="submit" class="btn primary">Connect / Reconnect</button>
+                </form>
+                <form method="post" action="/dashboard/stop">
+                    <button type="submit" class="btn danger">Stop Listener</button>
+                </form>
+            </div>
+            <p class="muted small">Listener auto-reconnects on failures. Stop to pause.</p>
+        </section>
+
+        <section class="card wide">
+            <div class="section-header">
+                <h2>Round Control</h2>
+                <div class="badge">2 min round → 30s reveal delay</div>
+            </div>
+            <div class="btn-group">
+                <form method="post" action="/dashboard/start">
+                    <button type="submit" class="btn primary">Start Round</button>
+                </form>
+                <form method="post" action="/dashboard/reset">
+                    <button type="submit" class="btn ghost">Reset Round</button>
+                </form>
+            </div>
+            <p class="muted">Gifts only count during the 2 minute round. Winner is revealed after the live delay countdown.</p>
+        </section>
+
+        {% if user.test_mode_enabled %}
+        <section class="card">
+            <div class="section-header">
+                <h2>Test Mode</h2>
+                <span class="badge success">Enabled</span>
+            </div>
+            <p class="muted">Inject fake gifts to preview the overlay. Only visible to you.</p>
+            <form method="post" action="/dashboard/fake_gift" class="form-grid">
+                <label>Name
+                    <input type="text" name="name" required placeholder="Tester">
+                </label>
+                <label>Coins
+                    <input type="number" name="coins" min="1" required placeholder="100">
+                </label>
+                <button type="submit" class="btn">Add Fake Gift</button>
+            </form>
+        </section>
+        {% endif %}
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Tutorial</h2>
+            </div>
+            <ol class="steps">
+                <li>Set your TikTok username and press <strong>Save Username</strong>.</li>
+                <li>Click <strong>Connect / Reconnect</strong> to start listening for gifts.</li>
+                <li>Add the overlay URL to OBS as a browser source (1920x1080 transparent).</li>
+                <li>Press <strong>Start Round</strong> to run a 2 minute auction.</li>
+                <li>After the round ends, a 30 second live delay countdown begins. Winner is revealed automatically.</li>
+            </ol>
+        </section>
+    </main>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
