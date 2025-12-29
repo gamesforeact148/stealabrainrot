@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Auction Overlay</title>
+    <link rel="stylesheet" href="/web/overlay.css">
+</head>
+<body>
+    <div id="overlay" class="overlay">
+        <div id="test-banner" class="test-banner hidden">TEST MODE</div>
+        <div id="delay-pill" class="delay-pill">30 SECOND LIVE DELAY</div>
+        <div class="timer" id="timer">02:00</div>
+        <div class="leaderboard" id="leaderboard">
+            <div class="entry gold">
+                <div class="name" id="name-1">Waiting...</div>
+                <div class="coins" id="coins-1">0</div>
+            </div>
+            <div class="entry silver">
+                <div class="name" id="name-2">--</div>
+                <div class="coins" id="coins-2">0</div>
+            </div>
+            <div class="entry bronze">
+                <div class="name" id="name-3">--</div>
+                <div class="coins" id="coins-3">0</div>
+            </div>
+        </div>
+        <div class="winner hidden" id="winner-card">
+            <div class="winner-title">WINNER</div>
+            <div class="winner-name" id="winner-name">---</div>
+            <div class="winner-coins" id="winner-coins">0</div>
+        </div>
+    </div>
+
+    <script>
+        const token = "{{ token }}";
+    </script>
+    <script src="/web/overlay.js"></script>
+</body>
+</html>

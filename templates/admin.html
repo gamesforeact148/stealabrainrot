@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - TikTok LIVE Auction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page">
+    <header class="topbar">
+        <div>
+            <h1>Admin Panel</h1>
+            <p class="muted">Manage users and test mode permissions.</p>
+        </div>
+        <div class="topbar-actions">
+            <a href="/dashboard" class="btn ghost">Back</a>
+            <a href="/logout" class="btn ghost">Logout</a>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="card">
+            <div class="section-header">
+                <h2>Create User</h2>
+            </div>
+            {% if error %}
+                <div class="alert">{{ error }}</div>
+            {% endif %}
+            <form method="post" action="/admin/user" class="form-grid">
+                <label>Email
+                    <input type="email" name="email" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" required>
+                </label>
+                <label>Role
+                    <select name="role">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" name="test_mode_enabled" value="true"> Allow Test Mode
+                </label>
+                <button type="submit" class="btn primary">Create</button>
+            </form>
+        </section>
+
+        <section class="card wide">
+            <div class="section-header">
+                <h2>Users</h2>
+            </div>
+            <div class="table">
+                <div class="table-head">
+                    <div>Email</div>
+                    <div>Role</div>
+                    <div>Workspace</div>
+                    <div>Test Mode</div>
+                    <div>Actions</div>
+                </div>
+                {% for u in users %}
+                <div class="table-row">
+                    <div>{{ u.email }}</div>
+                    <div>{{ u.role }}</div>
+                    <div><code>{{ u.workspace_token }}</code></div>
+                    <div>{{ 'On' if u.test_mode_enabled else 'Off' }}</div>
+                    <div>
+                        <form method="post" action="/admin/user/{{ u.id }}/test-mode">
+                            <input type="hidden" name="enabled" value="{{ 'false' if u.test_mode_enabled else 'true' }}">
+                            <button type="submit" class="btn small">{{ 'Disable' if u.test_mode_enabled else 'Enable' }}</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
